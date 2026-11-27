@@ -8,3 +8,7 @@ node_modules/
 .next/
 .env*.local
 .DS_Store
+# real secrets
+.env
+.env.production
+*.tsbuildinfo

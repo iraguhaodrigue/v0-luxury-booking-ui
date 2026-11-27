@@ -1,0 +1,21 @@
+services:
+  kiluva-web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL}
+        NEXT_PUBLIC_ERROR_TRACKING_URL: ${NEXT_PUBLIC_ERROR_TRACKING_URL:-}
+        NEXT_PUBLIC_WHATSAPP_NUMBER: ${NEXT_PUBLIC_WHATSAPP_NUMBER:-}
+    image: kiluva-web:latest
+    container_name: kiluva-web
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:${HOST_PORT:-3005}:3000"
+    volumes:
+      - image-cache:/app/.next/cache
+
+volumes:
+  image-cache:

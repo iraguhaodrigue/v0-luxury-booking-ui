@@ -1,12 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-playfair: 'Playfair Display', serif;
-  --font-geist: 'Inter', sans-serif;
+  --font-playfair: 'Gloock', Georgia, serif;
+  --font-geist: 'Figtree Variable', system-ui, sans-serif;
 }
 
 body {
@@ -20,6 +19,9 @@ body {
   
   .font-serif {
     font-family: var(--font-playfair);
+    /* Gloock has one weight; stop browsers faking bold */
+    font-synthesis: none;
+    letter-spacing: -0.01em;
   }
   
   .font-sans {
@@ -29,57 +31,51 @@ body {
 
 @layer base {
   :root {
-    /* Luxury Hospitality Color Palette */
-    /* Light backgrounds */
-    --background: 36 25% 97%;
-    --foreground: 0 0% 11%;
-    --card: 36 22% 98%;
-    --card-foreground: 0 0% 11%;
-    --popover: 36 22% 98%;
-    --popover-foreground: 0 0% 11%;
-    
-    /* Primary and secondary */
-    --primary: 34 20% 23%;
-    --primary-foreground: 36 25% 97%;
-    --secondary: 36 25% 94%;
-    --secondary-foreground: 34 20% 23%;
-    
-    /* Muted tones */
-    --muted: 36 15% 88%;
-    --muted-foreground: 0 0% 45%;
-    
-    /* Accent (Gold) */
-    --accent: 43 80% 58%;
-    --accent-foreground: 0 0% 100%;
-    
-    /* Destructive */
-    --destructive: 0 84.2% 60.2%;
+    /* KILUVA palette: Rwanda hills
+       mist #EDF1EC, basalt #17211C, forest #24503C, kivu #2B6A86, sorghum #D19A2A */
+    --background: 108 15% 94%;
+    --foreground: 150 18% 11%;
+    --card: 100 25% 98%;
+    --card-foreground: 150 18% 11%;
+    --popover: 100 25% 98%;
+    --popover-foreground: 150 18% 11%;
+
+    --primary: 153 38% 23%;
+    --primary-foreground: 108 15% 96%;
+    --secondary: 110 14% 89%;
+    --secondary-foreground: 153 38% 20%;
+
+    --muted: 112 12% 88%;
+    --muted-foreground: 143 7% 34%;
+
+    --accent: 40 67% 49%;
+    --accent-foreground: 150 18% 11%;
+
+    --kivu: 198 51% 35%;
+
+    --destructive: 0 72% 48%;
     --destructive-foreground: 0 0% 98%;
-    
-    /* Borders and inputs */
-    --border: 36 15% 92%;
-    --input: 36 15% 94%;
-    --ring: 43 80% 58%;
-    
-    /* Chart colors */
-    --chart-1: 43 80% 58%;
-    --chart-2: 34 20% 23%;
-    --chart-3: 36 25% 94%;
-    --chart-4: 0 0% 70%;
-    --chart-5: 0 0% 85%;
-    
-    /* Radius */
-    --radius: 0.5rem;
-    
-    /* Sidebar */
-    --sidebar-background: 36 25% 97%;
-    --sidebar-foreground: 34 20% 23%;
-    --sidebar-primary: 34 20% 23%;
-    --sidebar-primary-foreground: 36 25% 97%;
-    --sidebar-accent: 43 80% 58%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 36 15% 92%;
-    --sidebar-ring: 43 80% 58%;
+
+    --border: 113 11% 84%;
+    --input: 113 11% 84%;
+    --ring: 198 51% 35%;
+
+    --chart-1: 153 38% 23%;
+    --chart-2: 198 51% 35%;
+    --chart-3: 40 67% 49%;
+    --chart-4: 143 7% 55%;
+    --chart-5: 112 12% 75%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 100 25% 98%;
+    --sidebar-foreground: 150 18% 11%;
+    --sidebar-primary: 153 38% 23%;
+    --sidebar-primary-foreground: 108 15% 96%;
+    --sidebar-accent: 110 14% 89%;
+    --sidebar-accent-foreground: 153 38% 20%;
+    --sidebar-border: 113 11% 84%;
+    --sidebar-ring: 198 51% 35%;
   }
   .dark {
     /* Dark mode - maintains luxury aesthetic */
@@ -190,4 +186,23 @@ body {
   .input-luxury {
     @apply px-4 py-3 rounded-md bg-background border border-border text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-colors;
   }
+}
+
+/* ---------- Motion helpers ---------- */
+@keyframes mist-drift {
+  0%   { transform: translateX(-8%); }
+  50%  { transform: translateX(8%); }
+  100% { transform: translateX(-8%); }
+}
+.mist-drift { animation: mist-drift 38s ease-in-out infinite; }
+.mist-drift-slow { animation: mist-drift 56s ease-in-out infinite reverse; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mist-drift, .mist-drift-slow { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+:focus-visible {
+  outline: 2px solid hsl(var(--kivu));
+  outline-offset: 2px;
 }

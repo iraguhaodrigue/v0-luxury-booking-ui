@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from 'next'
+import '@fontsource/gloock'
+import '@fontsource-variable/figtree'
 import './globals.css'
 import { NotificationsProvider } from '@/contexts/NotificationsContext'
 import { NotificationContainer } from '@/components/ui/notification-container'
+import { WhatsAppButton } from '@/components/home/whatsapp-button'
 
 export const metadata: Metadata = {
   title: 'KILUVA — Villas, Apartments, Cars & Services in Rwanda',
@@ -13,7 +16,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
+  themeColor: '#24503C',
 }
 
 export default function RootLayout({
@@ -27,6 +30,7 @@ export default function RootLayout({
         <NotificationsProvider>
           {children}
           <NotificationContainer />
+          <WhatsAppButton />
         </NotificationsProvider>
       </body>
     </html>

@@ -18,13 +18,13 @@ import type {
 } from '@/lib/types/marketplace';
 import { revalidatePath } from 'next/cache';
 
-const supabase = createClient();
 
 // ==========================================
 // LOCATION SERVICES
 // ==========================================
 
 export async function getCountries(): Promise<Country[]> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('countries')
     .select('*')
@@ -35,6 +35,7 @@ export async function getCountries(): Promise<Country[]> {
 }
 
 export async function getCitiesByCountry(countryId: number): Promise<City[]> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('cities')
     .select('*')
@@ -46,6 +47,7 @@ export async function getCitiesByCountry(countryId: number): Promise<City[]> {
 }
 
 export async function getCityWithCountry(cityId: number) {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('cities')
     .select('*, country:countries(*)')
@@ -61,6 +63,7 @@ export async function getCityWithCountry(cityId: number) {
 // ==========================================
 
 export async function searchProperties(filters: PropertyFilters): Promise<SearchResult> {
+  const supabase = await createClient();
   let query = supabase
     .from('properties')
     .select('*, rooms:rooms(*), city:cities(*), country:countries(*), reviews:reviews(*)')
@@ -107,6 +110,7 @@ export async function searchProperties(filters: PropertyFilters): Promise<Search
 }
 
 export async function getPropertyById(id: number): Promise<Property | null> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('properties')
     .select('*, rooms:rooms(*), city:cities(*), country:countries(*), reviews:reviews(*)')
@@ -122,6 +126,7 @@ export async function getPropertyById(id: number): Promise<Property | null> {
 }
 
 export async function getPropertiesByOwner(ownerUuid: string): Promise<Property[]> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('properties')
     .select('*, rooms:rooms(*), city:cities(*), reviews:reviews(*)')
@@ -132,10 +137,31 @@ export async function getPropertiesByOwner(ownerUuid: string): Promise<Property[
   return data || [];
 }
 
+export async function getAllProperties(limit = 100): Promise<SearchResult> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from('properties')
+    .select('*, rooms:rooms(*), city:cities(*), country:countries(*), reviews:reviews(*)')
+    .eq('is_active', true)
+    .eq('is_approved', true)
+    .order('created_at', { ascending: false })
+    .limit(limit);
+
+  if (error) throw error;
+
+  return {
+    properties: data || [],
+    total: data?.length || 0,
+    page: 1,
+    limit,
+  };
+}
+
 export async function createProperty(
   ownerUuid: string,
   property: Partial<Property>
 ): Promise<Property> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('properties')
     .insert([
@@ -157,6 +183,7 @@ export async function updateProperty(
   id: number,
   updates: Partial<Property>
 ): Promise<Property> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('properties')
     .update({
@@ -177,6 +204,7 @@ export async function updateProperty(
 // ==========================================
 
 export async function getRoomsByProperty(propertyId: number): Promise<Room[]> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('rooms')
     .select('*')
@@ -189,6 +217,7 @@ export async function getRoomsByProperty(propertyId: number): Promise<Room[]> {
 }
 
 export async function getRoomById(id: number): Promise<Room | null> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('rooms')
     .select('*, property:properties(*)')
@@ -204,6 +233,7 @@ export async function getRoomById(id: number): Promise<Room | null> {
 }
 
 export async function createRoom(room: Partial<Room>): Promise<Room> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('rooms')
     .insert([{ ...room, is_active: true }])
@@ -215,6 +245,7 @@ export async function createRoom(room: Partial<Room>): Promise<Room> {
 }
 
 export async function updateRoom(id: number, updates: Partial<Room>): Promise<Room> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('rooms')
     .update({
@@ -234,6 +265,7 @@ export async function updateRoom(id: number, updates: Partial<Room>): Promise<Ro
 // ==========================================
 
 export async function getBookingsByUser(userId: string): Promise<Booking[]> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('bookings')
     .select('*, property:properties(*), room:rooms(*), payment:payments(*)')
@@ -245,6 +277,7 @@ export async function getBookingsByUser(userId: string): Promise<Booking[]> {
 }
 
 export async function getBookingsByProperty(propertyId: number): Promise<Booking[]> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('bookings')
     .select('*, room:rooms(*), payment:payments(*)')
@@ -256,6 +289,7 @@ export async function getBookingsByProperty(propertyId: number): Promise<Booking
 }
 
 export async function createBooking(booking: Partial<Booking>): Promise<Booking> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('bookings')
     .insert([
@@ -276,6 +310,7 @@ export async function updateBooking(
   id: number,
   updates: Partial<Booking>
 ): Promise<Booking> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('bookings')
     .update({
@@ -295,6 +330,7 @@ export async function updateBooking(
 // ==========================================
 
 export async function getReviewsByProperty(propertyId: number): Promise<Review[]> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('reviews')
     .select('*, user:profiles(*)')
@@ -306,6 +342,7 @@ export async function getReviewsByProperty(propertyId: number): Promise<Review[]
 }
 
 export async function createReview(review: Partial<Review>): Promise<Review> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('reviews')
     .insert([review])
@@ -323,6 +360,7 @@ export async function createReview(review: Partial<Review>): Promise<Review> {
 }
 
 async function updatePropertyRating(propertyId: number) {
+  const supabase = await createClient();
   const { data: reviews } = await supabase
     .from('reviews')
     .select('rating')
@@ -330,7 +368,7 @@ async function updatePropertyRating(propertyId: number) {
 
   if (reviews && reviews.length > 0) {
     const averageRating =
-      reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
+      reviews.reduce((sum: number, r: { rating: number }) => sum + r.rating, 0) / reviews.length;
 
     await supabase
       .from('properties')
@@ -347,6 +385,7 @@ async function updatePropertyRating(propertyId: number) {
 // ==========================================
 
 export async function getConversationsByUser(userId: string): Promise<Conversation[]> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('conversations')
     .select('*, messages:conversation_messages(*), property:properties(*), booking:bookings(*)')
@@ -358,6 +397,7 @@ export async function getConversationsByUser(userId: string): Promise<Conversati
 }
 
 export async function createConversation(conversation: Partial<Conversation>): Promise<Conversation> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('conversations')
     .insert([{ ...conversation, status: 'open' }])
@@ -373,6 +413,7 @@ export async function sendMessage(
   senderId: string,
   message: string
 ): Promise<any> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('conversation_messages')
     .insert([
@@ -401,6 +442,7 @@ export async function sendMessage(
 // ==========================================
 
 export async function getNotifications(userId: string): Promise<Notification[]> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('notifications')
     .select('*')
@@ -413,6 +455,7 @@ export async function getNotifications(userId: string): Promise<Notification[]> 
 }
 
 export async function createNotification(notification: Partial<Notification>): Promise<Notification> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('notifications')
     .insert([{ ...notification, is_read: false }])
@@ -424,6 +467,7 @@ export async function createNotification(notification: Partial<Notification>): P
 }
 
 export async function markNotificationAsRead(id: number): Promise<void> {
+  const supabase = await createClient();
   const { error } = await supabase
     .from('notifications')
     .update({ is_read: true })
@@ -437,6 +481,7 @@ export async function markNotificationAsRead(id: number): Promise<void> {
 // ==========================================
 
 export async function getProducts(limit = 20): Promise<Product[]> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('products')
     .select('*, category:product_categories(*)')
@@ -449,6 +494,7 @@ export async function getProducts(limit = 20): Promise<Product[]> {
 }
 
 export async function getProductsByCategory(categoryId: number): Promise<Product[]> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('products')
     .select('*')
@@ -465,6 +511,7 @@ export async function getProductsByCategory(categoryId: number): Promise<Product
 // ==========================================
 
 export async function getOrdersByUser(userId: string): Promise<Order[]> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('orders')
     .select('*, items:order_items(*, product:products(*))')
@@ -476,6 +523,7 @@ export async function getOrdersByUser(userId: string): Promise<Order[]> {
 }
 
 export async function createOrder(order: Partial<Order>): Promise<Order> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('orders')
     .insert([
@@ -498,6 +546,7 @@ export async function createOrder(order: Partial<Order>): Promise<Order> {
 // ==========================================
 
 export async function getUserProfile(userId: string): Promise<UserProfile | null> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('profiles')
     .select('*')
@@ -516,6 +565,7 @@ export async function updateUserProfile(
   userId: string,
   updates: Partial<UserProfile>
 ): Promise<UserProfile> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('profiles')
     .update({
@@ -531,6 +581,7 @@ export async function updateUserProfile(
 }
 
 export async function getPendingOwners(): Promise<UserProfile[]> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('profiles')
     .select('*')
@@ -546,6 +597,7 @@ export async function approveOwner(
   userId: string,
   approvedBy: string
 ): Promise<UserProfile> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('profiles')
     .update({

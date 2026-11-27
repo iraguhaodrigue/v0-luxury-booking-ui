@@ -3,7 +3,6 @@
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Radio } from '@/components/ui/radio-group';
 import Image from 'next/image';
 import { Users, Bed, Bath } from 'lucide-react';
 import type { Room } from '@/lib/types/marketplace';
@@ -102,11 +101,14 @@ export function RoomSelector({ rooms, selectedRoomId, onRoomSelect }: RoomSelect
                   </p>
                 </div>
 
-                <Radio
+                <input
+                  type="radio"
+                  name="room-selection"
                   value={room.id.toString()}
                   checked={selectedRoomId === room.id}
-                  onCheckedChange={() => onRoomSelect(room.id)}
+                  onChange={() => onRoomSelect(room.id)}
                   aria-label={`Select ${room.name}`}
+                  className="h-5 w-5 cursor-pointer accent-primary"
                 />
               </div>
             </div>

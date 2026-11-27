@@ -47,6 +47,20 @@ export function SearchPageClient() {
     }
   }, []);
 
+  // Run a search straight away when we arrive from the home page search bar
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    if (![...q.keys()].length) return;
+    const initial: PropertyFilters = {};
+    const type = q.get('type');
+    if (type === 'villa' || type === 'apartment') initial.property_type = type as PropertyFilters['property_type'];
+    if (q.get('location')) initial.search_query = q.get('location')!;
+    if (q.get('guests')) initial.guests = Number(q.get('guests'));
+    if (q.get('check_in')) initial.check_in = q.get('check_in')!;
+    if (q.get('check_out')) initial.check_out = q.get('check_out')!;
+    handleFilterChange(initial);
+  }, [handleFilterChange]);
+
   // Handle wishlist toggle
   const handleWishlistToggle = (propertyId: number) => {
     const newWishlist = wishlist.includes(propertyId)
@@ -63,10 +77,10 @@ export function SearchPageClient() {
       <section className="bg-secondary py-8 md:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-2">
-            Explore Global Properties
+            Find your place in Rwanda
           </h1>
           <p className="text-lg text-muted-foreground">
-            Find your perfect accommodation worldwide on KILUVA
+            Villas and apartments in Kigali, Musanze, Rubavu and Huye.
           </p>
         </div>
       </section>
